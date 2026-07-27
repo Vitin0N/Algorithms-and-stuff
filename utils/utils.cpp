@@ -50,6 +50,5 @@ bool isSorted(std::vector<int> arr) {
         }
     }
 
-
     return true;
 }

@@ -14,6 +14,27 @@ int BasicAlgorithms::linearSearch(std::vector<int> arr, int value){
     return index;
 }
 
+int BasicAlgorithms::binarySearch(std::vector<int> arr, int value){
+    int start = 0, end = (int)arr.size()-1;
+    int index;
+
+    while(end > start){
+        index = (start + end) / 2;
+
+        if(value == arr[index]){
+            return index;
+        }
+
+        if(value > arr[index]){
+            start = index + 1;
+        } else {
+            end = index - 1;
+        }
+    }
+
+    return -1;
+}
+
 void BasicAlgorithms::bubbleSort(std::vector<int> &arr){
     bool isSorted = false;
     int n = (int)arr.size();
