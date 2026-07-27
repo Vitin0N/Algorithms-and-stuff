@@ -28,3 +28,28 @@ void printArray(std::vector<int> arr){
         std::cout << arr[i] << (i == n-1 ? '\n' : '-');
     }
 }
+
+void shiftLeft(std::vector<int> &arr, int start, int end) {
+    for(int i = start; i < end-1; i++){
+        arr[i] = arr[i+1];
+    }
+}
+
+void shiftRight(std::vector<int> &arr, int start, int end) {
+    for(int i = end; i >= start; i--){
+        arr[i+1] = arr[i];
+    }
+}
+
+bool isSorted(std::vector<int> arr) {
+    int n = (int)arr.size();
+
+    for(int i = 1; i < n; i++){
+        if(arr[i-1] > arr[i]){
+            return false;
+        }
+    }
+
+
+    return true;
+}

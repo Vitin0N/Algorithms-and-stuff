@@ -1,4 +1,5 @@
 #include "basicAlgorithms.h"
+#include "utils.h"
 
 int BasicAlgorithms::linearSearch(std::vector<int> arr, int value){
     int index = -1;
@@ -44,5 +45,28 @@ void BasicAlgorithms::selectionSort(std::vector<int> &arr){
             }
         }
         std::swap(arr[i], arr[min_i]);
+    }
+}
+
+void BasicAlgorithms::insertionSort(std::vector<int> &arr){
+    int n = (int)arr.size();
+    int curr_i, j;
+
+    for(int i = 1; i < n; i++){
+        j = i-1;
+        curr_i = arr[i];
+
+        // Get the element index where arr[j] > arr[i] for insert
+        // arr[i] in the index j
+        while((j >= 0) && (curr_i < arr[j])){
+            j--;
+        }
+        j++; // If j < 0 increment the index
+
+        // Move the element from j to i-1
+        shiftRight(arr, j, i-1);
+
+        // Replace the duplicate value of arr[j] with the current value
+        arr[j] = curr_i;
     }
 }
